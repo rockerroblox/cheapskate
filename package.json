@@ -1,0 +1,10 @@
+{
+  "name": "cheapskate-skill",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Paste a link to a paid tool. Get a free alternative, with proof.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node skills/cheapskate/scripts/cheapskate.mjs", "test": "node --test" }
+}

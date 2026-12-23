@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cheapskate"
+  short_description: "Paste a link to a paid tool, get a free one with proof"
+  default_prompt: "Use $cheapskate to find a genuinely free alternative to this link, and quote the page that proves it is free."
