@@ -8,8 +8,17 @@
 
 An agent skill that reads the live pricing page of every alternative before it calls anything free.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-0b4a43?style=flat-square)](LICENSE)
+[![Tests](https://img.shields.io/github/actions/workflow/status/rockerroblox/cheapskate/test.yml?branch=main&style=flat-square&label=tests)](https://github.com/rockerroblox/cheapskate/actions/workflows/test.yml)
+[![License: MIT](https://img.shields.io/github/license/rockerroblox/cheapskate?style=flat-square&color=0b4a43)](LICENSE)
+[![Stars](https://img.shields.io/github/stars/rockerroblox/cheapskate?style=flat-square&color=ee6b3b)](https://github.com/rockerroblox/cheapskate/stargazers)
+[![Forks](https://img.shields.io/github/forks/rockerroblox/cheapskate?style=flat-square&color=ee6b3b)](https://github.com/rockerroblox/cheapskate/forks)
+[![Issues](https://img.shields.io/github/issues/rockerroblox/cheapskate?style=flat-square&color=0b4a43)](https://github.com/rockerroblox/cheapskate/issues)
+[![Last commit](https://img.shields.io/github/last-commit/rockerroblox/cheapskate?style=flat-square&color=0b4a43)](https://github.com/rockerroblox/cheapskate/commits/main)
+
+[![Node.js 20+](https://img.shields.io/badge/node-20%2B-0b4a43?style=flat-square&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![No dependencies](https://img.shields.io/badge/dependencies-none-0b4a43?style=flat-square)](package.json)
 [![Agent Skill](https://img.shields.io/badge/agent-skill-0b4a43?style=flat-square)](skills/cheapskate/SKILL.md)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-0b4a43?style=flat-square)](#contributing)
 [![Reads the web with Context.dev](https://img.shields.io/badge/reads%20the%20web%20with-Context.dev-ee6b3b?style=flat-square)](https://www.context.dev)
 
 </div>
