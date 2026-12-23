@@ -13,7 +13,8 @@ const HELP = `cheapskate: paste a link to a paid tool, get free alternatives wit
   --limit 8              how many candidates to check (1-15)
   --json                 machine-readable output
 
-Works without a key (daily limit). Set CONTEXT_DEV_API_KEY for more.`;
+Uses your Context.dev key from CONTEXT_DEV_API_KEY or ~/.cheapskate/.env.
+Without one it still works, with a daily limit. Free key: https://www.context.dev`;
 
 export function parseArgs(argv) {
   const opts = { limit: 8, json: false, links: [] };
@@ -234,7 +235,7 @@ async function main() {
 if (import.meta.main ?? process.argv[1]?.endsWith('cheapskate.mjs')) {
   main().catch((err) => {
     console.error(`cheapskate: ${err.message}`);
-    if (err.code === 'KEYLESS_LIMIT_REACHED') console.error('The free daily limit is used up. Get a free key at https://www.context.dev and set CONTEXT_DEV_API_KEY.');
+    if (err.code === 'KEYLESS_LIMIT_REACHED') console.error('The free daily limit is used up. Get a free key at https://www.context.dev and give it to your agent, or set CONTEXT_DEV_API_KEY.');
     process.exitCode = 1;
   });
 }

@@ -1,6 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { createClient } from '../skills/cheapskate/scripts/lib/context.mjs';
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { createClient, findKey } from '../skills/cheapskate/scripts/lib/context.mjs';
 import { judgeRepo } from '../skills/cheapskate/scripts/lib/github.mjs';
 import { checkOne, hunt, mergeTwins, parseArgs, render, sameRepo } from '../skills/cheapskate/scripts/cheapskate.mjs';
 
@@ -21,6 +24,14 @@ test('no key means no auth header; a key is sent as a bearer token', async () =>
   await createClient({ key: '', fetchImpl }).scrape('https://a.com');
   await createClient({ key: 'k', fetchImpl }).scrape('https://a.com');
   assert.deepEqual(seen, [undefined, 'Bearer k']);
+});
+
+test('finds a key in the environment first, then in the saved file', () => {
+  const file = join(mkdtempSync(join(tmpdir(), 'cheapskate-')), '.env');
+  assert.equal(findKey({}, file), '');
+  writeFileSync(file, '# mine\nCONTEXT_DEV_API_KEY="saved"\r\n');
+  assert.equal(findKey({}, file), 'saved');
+  assert.equal(findKey({ CONTEXT_DEV_API_KEY: ' env ' }, file), 'env');
 });
 
 test('retries when told to slow down, stops when the allowance is spent', async () => {

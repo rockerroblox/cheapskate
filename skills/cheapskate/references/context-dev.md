@@ -15,7 +15,7 @@ The default. Requests share a daily allowance (200 when this was written) and a 
 
 ## With a key
 
-More runs a day and fewer pauses. The user creates a free key at <https://www.context.dev/dashboard/api-keys> and sets it themselves:
+More runs a day and fewer pauses. The user creates a free key at <https://www.context.dev/dashboard/api-keys>. They can paste it to the agent, which saves it to `~/.cheapskate/.env`, or set it themselves. The environment variable wins if both exist:
 
 ```bash
 export CONTEXT_DEV_API_KEY="..."      # macOS, Linux, Git Bash

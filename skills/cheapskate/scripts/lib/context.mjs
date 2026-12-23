@@ -1,4 +1,8 @@
 // Thin Context.dev client. No dependencies, works without an API key.
+import { readFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { join } from 'node:path';
+
 const BASE = 'https://api.context.dev/v1';
 // One slow site must not hold up the whole run, so a page gets one 25-second chance.
 const PAGE_MS = 25_000;
@@ -12,7 +16,20 @@ export class ContextError extends Error {
   }
 }
 
-export function createClient({ key = process.env.CONTEXT_DEV_API_KEY, fetchImpl = fetch, wait = sleep, log = () => {} } = {}) {
+export const KEY_FILE = join(homedir(), '.cheapskate', '.env');
+
+// The environment wins. The file is where an agent saves a key the user gave it in chat.
+export function findKey(env = process.env, file = KEY_FILE) {
+  if (env.CONTEXT_DEV_API_KEY?.trim()) return env.CONTEXT_DEV_API_KEY.trim();
+  try {
+    const line = /^\s*(?:export\s+)?CONTEXT_DEV_API_KEY\s*=\s*(.+?)\s*$/m.exec(readFileSync(file, 'utf8').replace(/^\uFEFF/, ''));
+    return line ? line[1].replace(/^(['"])(.*)\1$/, '$2') : '';
+  } catch {
+    return '';
+  }
+}
+
+export function createClient({ key = findKey(), fetchImpl = fetch, wait = sleep, log = () => {} } = {}) {
   const usage = { requests: 0, credits: 0, keyless: !key, remaining: null };
   const pages = new Map();
 

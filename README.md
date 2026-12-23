@@ -2,30 +2,47 @@
 
 # Cheapskate
 
+<img src="docs/cheapskate.gif" alt="A copper line cuts $22.99, $16 and $10 in half and the name Cheapskate opens from the last cut" width="760">
+
 **Paste a link to a paid tool. Get a free one, with proof.**
 
 An agent skill that reads the live pricing page of every alternative before it calls anything free.
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-111?style=flat-square)](LICENSE)
-[![Agent Skill](https://img.shields.io/badge/agent-skill-e4002b?style=flat-square)](skills/cheapskate/SKILL.md)
-[![Reads the web with Context.dev](https://img.shields.io/badge/reads%20the%20web%20with-Context.dev-1d4ed8?style=flat-square)](https://www.context.dev)
-[![No key needed](https://img.shields.io/badge/API%20key-not%20needed-ffd400?style=flat-square)](#api-key)
+[![License: MIT](https://img.shields.io/badge/license-MIT-0b4a43?style=flat-square)](LICENSE)
+[![Agent Skill](https://img.shields.io/badge/agent-skill-0b4a43?style=flat-square)](skills/cheapskate/SKILL.md)
+[![Reads the web with Context.dev](https://img.shields.io/badge/reads%20the%20web%20with-Context.dev-ee6b3b?style=flat-square)](https://www.context.dev)
 
 </div>
 
-## Try it
+## Set it up
+
+**1. Install the skill**
 
 ```bash
 npx skills add rockerroblox/cheapskate
 ```
 
-Then tell your agent:
+**2. Get a free API key**
+
+Sign up at [context.dev](https://www.context.dev) and create a key on the [API keys page](https://www.context.dev/dashboard/api-keys). The free plan needs no card.
+
+**3. Tell your agent**
+
+```text
+Here is my Context.dev API key for Cheapskate: <paste your key>
+```
+
+Your agent saves it to `~/.cheapskate/.env`, outside your projects, so you only do this once. Rather not paste a key into chat? [Set it yourself](#api-key).
+
+**4. Give it a link**
 
 ```text
 Find me a free alternative to https://calendly.com
 ```
 
-You get one pick instead of a list of forty:
+## What you get
+
+One pick, instead of a list of forty:
 
 > **Use [Cal.com](https://cal.com) instead of Calendly.** Its free plan has no limit on event links or calendars.
 >
@@ -68,9 +85,22 @@ flowchart LR
 
 ## API key
 
-You don't need one. Context.dev allows a daily number of searches and page reads without an account, enough for roughly ten runs. A run takes 30 to 90 seconds.
+To set the key without going through your agent, either put this line in `~/.cheapskate/.env`:
 
-For more runs and fewer pauses, create a [free key](https://www.context.dev/dashboard/api-keys) and set `CONTEXT_DEV_API_KEY`. A run uses about 20 credits.
+```text
+CONTEXT_DEV_API_KEY=your-key
+```
+
+or set an environment variable, which wins if you have both:
+
+```bash
+export CONTEXT_DEV_API_KEY="your-key"      # macOS, Linux
+$env:CONTEXT_DEV_API_KEY = "your-key"      # Windows PowerShell
+```
+
+A run uses about 20 credits and takes 30 to 90 seconds. See Context.dev's [pricing](https://www.context.dev/pricing) for what the free plan includes.
+
+**No key yet?** It still works. Context.dev allows a limited number of searches and page reads a day without an account, enough for roughly ten runs, with a few more pauses.
 
 ## Without an agent
 

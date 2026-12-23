@@ -16,7 +16,7 @@ link -> what it costs -> who competes -> check each one at the source -> pick on
 
 ## 1. Run it
 
-Needs Node.js 20 or newer. Nothing to install, no key needed. `SKILL_DIR` is the folder holding this file.
+Needs Node.js 20 or newer. Nothing to install. `SKILL_DIR` is the folder holding this file.
 
 ```bash
 node "$SKILL_DIR/scripts/cheapskate.mjs" <link> --name "<product>" --job "<what it does>"
@@ -26,6 +26,11 @@ node "$SKILL_DIR/scripts/cheapskate.mjs" <link> --name "<product>" --job "<what 
 - Pass `--name` when the link is a store page, a suite, or a deep page.
 - A run takes 30 to 90 seconds and about 20 requests. Allow the command two minutes. Progress goes to stderr.
 - Just want to test named tools? `node "$SKILL_DIR/scripts/cheapskate.mjs" check <link> <link>`
+
+### The Context.dev key
+
+- **The user gives you a key in chat:** save it with your file-writing tool to `~/.cheapskate/.env` as one line, `CONTEXT_DEV_API_KEY=<key>`, then confirm it is saved. The script reads it from there every time. Never repeat the key, put it in a shell command, or write it inside a project.
+- **No key:** run anyway. It works with a daily limit. After the answer, mention once that a free key from <https://www.context.dev> gives more and faster runs, and that they can paste it to you.
 
 Only ask the user something first if the link is missing. Constraints they gave (platform, team size, self-hosting or not) are for step 3.
 
@@ -81,6 +86,6 @@ Keep it to this shape, in the user's language:
 |---|---|
 | `asked for a 42s pause` | Nothing. It waits and carries on |
 | `KEYLESS_LIMIT_REACHED` | The free daily allowance is used up until 00:00 UTC. Offer the free key: [context-dev.md](references/context-dev.md) |
-| `UNAUTHORIZED` | `CONTEXT_DEV_API_KEY` is wrong. A wrong key does not fall back to keyless mode; unset or replace it |
+| `UNAUTHORIZED` | The key in `CONTEXT_DEV_API_KEY` or `~/.cheapskate/.env` is wrong. A wrong key does not fall back to keyless mode; ask for a new one or remove it |
 | `Could not read the page` for the user's link | Rerun with `--name` and `--job` |
 | `GitHub hourly limit reached` | Wait, or set `GITHUB_TOKEN` |
